@@ -26,11 +26,12 @@ import com.sun.net.httpserver.HttpServer;
 class GestorIntegracionAutoTest {
 
     static HttpServer backend;
-    GestorController controller = new GestorController();
+    static GestorController controller;
 
     @BeforeAll
     static void levantarBackendFalso() throws IOException {
-        backend = HttpServer.create(new InetSocketAddress("localhost", 8081), 0);
+        backend = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        controller = new GestorController("http://127.0.0.1:" + backend.getAddress().getPort());
         backend.createContext("/buscarProyectos", ex -> responder(ex, 200, "[{\"id_proyecto\":1,\"nombre\":\"Proyecto Test\"}]"));
         backend.createContext("/buscarUsuarios", ex -> responder(ex, 200, "[{\"nombre\":\"Ana\"}]"));
         backend.createContext("/addUsuario", ex -> responder(ex, 200, "1"));

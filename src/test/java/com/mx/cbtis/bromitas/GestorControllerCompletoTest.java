@@ -27,11 +27,12 @@ import com.sun.net.httpserver.HttpServer;
 class GestorControllerCompletoTest {
 
     static HttpServer backend;
-    GestorController controller = new GestorController();
+    static GestorController controller;
 
     @BeforeAll
     static void levantarBackendFalso() throws IOException {
-        backend = HttpServer.create(new InetSocketAddress("localhost", 8081), 0);
+        backend = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        controller = new GestorController("http://127.0.0.1:" + backend.getAddress().getPort());
         backend.createContext("/addProyecto", ex -> responder(ex, "1"));
         backend.createContext("/deleteProyecto", ex -> responder(ex, "1"));
         backend.createContext("/buscarUsuarios", ex -> responder(ex, "[{\"nombre\":\"Ana\"}]"));
@@ -65,10 +66,11 @@ class GestorControllerCompletoTest {
 
     @Test
     void vistasSimples_devuelvenElNombreDeLaVista() {
-        assertEquals("home", controller.getHome());
-        assertEquals("tutorial", controller.getTutorial());
-        assertEquals("manual", controller.getManual());
-        assertEquals("login", controller.getLogin());
+        GestorController defaultController = new GestorController();
+        assertEquals("home", defaultController.getHome());
+        assertEquals("tutorial", defaultController.getTutorial());
+        assertEquals("manual", defaultController.getManual());
+        assertEquals("login", defaultController.getLogin());
     }
 
     @Test
