@@ -33,6 +33,8 @@ import com.mx.cbtis.modelo.Usuario;
 @Controller
 public class GestorController {
 
+	private static final String ENDPOINT_ADD_TAREAS = "/addTareas";
+
 	private final String backendUrl;
 
 	public GestorController() {
@@ -250,7 +252,7 @@ public class GestorController {
 	public ModelAndView setSaveTareas(@ModelAttribute Tareas tareas) {
 		
 		RestTemplate template = new RestTemplate();
-		String urlservicebd = backendUrl + "/addTareas";
+		String urlservicebd = backendUrl + ENDPOINT_ADD_TAREAS;
 		ResponseEntity<Integer> response = template.postForEntity(urlservicebd, tareas, Integer.class);
 		ModelAndView mav = new ModelAndView("redirect:/proyecto");
 		mav.addObject("id_proyecto", tareas.getId_proyecto());
@@ -298,7 +300,7 @@ public class GestorController {
 	
 	@PostMapping("/verificarTarea")
 	public ResponseEntity<Integer> verificarTarea(@RequestBody Tareas paramName){
-		String urlservicebd = backendUrl + "/addTareas";
+		String urlservicebd = backendUrl + ENDPOINT_ADD_TAREAS;
 		RestTemplate template = new RestTemplate();
 		ResponseEntity<Integer> response = template.postForEntity(urlservicebd, paramName, Integer.class);
 		return ResponseEntity.status(response.getStatusCode()).body(response.getBody());
@@ -306,7 +308,7 @@ public class GestorController {
 	
 	@PostMapping("/cambiosTareas")
 	public ResponseEntity<Integer> cambiosTareas(@RequestBody Tareas paramDatos){
-		String urlservicebd = backendUrl + "/addTareas";
+		String urlservicebd = backendUrl + ENDPOINT_ADD_TAREAS;
 		RestTemplate template = new RestTemplate();
 		ResponseEntity<Integer> response = template.postForEntity(urlservicebd, paramDatos, Integer.class);
 		return ResponseEntity.status(response.getStatusCode()).body(response.getBody());
